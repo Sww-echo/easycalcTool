@@ -1,26 +1,100 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --font-display: "Inter", "sans-serif";
+  --font-body: "Inter", "sans-serif";
+
+  --color-primary: #3b82f6; /* Blue 500 */
+  --color-primary-hover: #2563eb; /* Blue 600 */
+  --color-accent: #f97316; /* Orange 500 */
+  --color-accent-hover: #ea580c; /* Orange 600 */
+  
+  --color-surface: #ffffff;
+  --color-background-light: #f8fafc; /* Slate 50 */
+  --color-background-subtle: #f1f5f9; /* Slate 100 */
+  
+  --color-border-subtle: #e2e8f0; /* Slate 200 */
+  --color-text-main: #0f172a; /* Slate 900 */
+  --color-text-muted: #64748b; /* Slate 500 */
+  --color-text-secondary: #475569; /* Slate 600 */
+
+  --shadow-subtle: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-float: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.025);
+  --shadow-minimal: 0 2px 4px 0 rgba(0, 0, 0, 0.02);
+  
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+  --radius-2xl: 1rem;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* Base Styles */
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-background-light); 
+  color: var(--color-text-main);
+  -webkit-font-smoothing: antialiased;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Typography Utilities */
+.text-display-huge {
+  font-size: clamp(3rem, 8vw, 6rem);
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+
+.text-display-large {
+  font-size: clamp(2.25rem, 5vw, 4rem);
+  line-height: 1.1;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+/* Custom Utilities Layer */
+@layer components {
+  /* Minimal Button */
+  .btn-minimal-primary {
+    @apply bg-primary text-white hover:bg-primary-hover transition-all duration-200 rounded-lg px-6 py-3 font-medium text-sm shadow-sm active:scale-[0.98];
+  }
+
+  .btn-minimal-accent {
+    @apply bg-accent text-white hover:bg-accent-hover transition-all duration-200 rounded-lg px-6 py-3 font-medium text-sm shadow-sm active:scale-[0.98];
+  }
+
+  .btn-minimal-outline {
+    @apply border border-border-subtle text-text-main bg-white hover:bg-slate-50 hover:border-slate-300 transition-all duration-200 rounded-lg px-6 py-3 font-medium text-sm active:scale-[0.98];
+  }
+
+  .btn-minimal-ghost {
+    @apply text-text-muted hover:text-text-main hover:bg-slate-50 transition-colors rounded-lg px-4 py-2 font-medium text-sm;
+  }
+
+  /* Minimal Input */
+  .input-minimal {
+    @apply w-full bg-white border border-border-subtle text-text-main rounded-lg py-3 px-4 text-base focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all placeholder:text-slate-300 outline-none shadow-sm;
+  }
+
+  .input-minimal-flush {
+    @apply w-full bg-transparent border-b border-border-subtle text-text-main py-2 px-0 text-xl font-light focus:border-primary transition-colors placeholder:text-slate-300 outline-none rounded-none;
+  }
+
+  /* Minimal Card */
+  .card-minimal {
+    @apply bg-white rounded-xl border border-border-subtle p-6 hover:border-slate-300 hover:shadow-minimal transition-all duration-300;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Utilities */
+.tracking-tighter {
+  letter-spacing: -0.05em;
+}
+
+input[type=range] {
+    @apply h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer;
+}
+input[type=range]::-webkit-slider-thumb {
+    @apply appearance-none w-5 h-5 bg-white border border-slate-200 shadow-sm rounded-full cursor-pointer transition-transform hover:scale-110 active:scale-95;
+}
+input[type=range]::-moz-range-thumb {
+    @apply w-5 h-5 bg-white border border-slate-200 shadow-sm rounded-full cursor-pointer transition-transform;
 }
